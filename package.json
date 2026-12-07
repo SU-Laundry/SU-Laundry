@@ -10,9 +10,10 @@
     "typecheck": "tsc -b",
     "cap:sync": "npm run build && cap sync",
     "cap:android": "cap open android",
-    "cap:icons": "npx @capacitor/assets generate --iconBackgroundColor \"#5CBEFB\" --iconBackgroundColorDark \"#5CBEFB\""
+    "cap:icons": "npx @capacitor/assets generate --android --ios --iconBackgroundColor \"#5CBEFB\" --iconBackgroundColorDark \"#5CBEFB\""
   },
   "dependencies": {
+    "@capacitor/android": "^6.2.4",
     "@capacitor/core": "^6.2.0",
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",

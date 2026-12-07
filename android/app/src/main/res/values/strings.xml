@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SU Laundry</string>
+    <string name="title_activity_main">SU Laundry</string>
+    <string name="package_name">kr.ac.syu.sulaundry</string>
+    <string name="custom_url_scheme">kr.ac.syu.sulaundry</string>
+</resources>
