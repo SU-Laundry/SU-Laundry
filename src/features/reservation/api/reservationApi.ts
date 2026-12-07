@@ -1,5 +1,5 @@
 import { DEFAULT_PEAK, POLICY } from '@/shared/config/policy';
-import { db, delay, machinesIn, roomOf } from '@/shared/api/mock/server';
+import { db, delay, machinesIn, roomOf, save } from '@/shared/api/mock/server';
 import type { Reservation } from '@/shared/types';
 
 export type ReservationError = 'ACTIVE_EXISTS' | 'TAKEN' | 'NOT_FOUND' | 'STARTED' | 'RESTRICTED' | 'UNAVAILABLE';
@@ -100,6 +100,7 @@ export const reservationApi = {
       reservation_status: 'BOOKED',
     };
     db.reservations.push(r);
+    save();
     // TODO(백엔드): 시작 POLICY.reservationReminderMinutes 전 N04 PUSH 예약
     return delay(toView(r), 300);
   },
@@ -110,6 +111,7 @@ export const reservationApi = {
     if (!r) throw new Error('NOT_FOUND' satisfies ReservationError);
     if (new Date(r.start_time).getTime() <= Date.now()) throw new Error('STARTED' satisfies ReservationError);
     r.reservation_status = 'CANCELLED';
+    save();
     return delay(toView(r), 300);
   },
 };

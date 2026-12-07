@@ -1,5 +1,5 @@
 import { POLICY } from '@/shared/config/policy';
-import { db, delay } from '@/shared/api/mock/server';
+import { db, delay, save } from '@/shared/api/mock/server';
 import type { FaultCategory, FaultReport } from '@/shared/types';
 
 export type FaultReportError = 'NOT_FOUND' | 'EMPTY';
@@ -41,6 +41,7 @@ export const faultReportApi = {
       created_at: report.reported_at,
       read: false,
     });
+    save();
     return delay(report, 500);
   },
 };

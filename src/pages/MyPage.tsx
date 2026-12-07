@@ -1,12 +1,16 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { Page } from '@/shared/ui/Page';
 import { useDorm } from '@/features/dormitory';
 import { pushService } from '@/features/notification';
+import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
 import { dormitories } from '@/shared/api/mock/db';
+import { resetMockData } from '@/shared/api/mock/server';
 
 export default function MyPage() {
   const { dormId } = useDorm();
+  const [resetOpen, setResetOpen] = useState(false);
   const dormName = dormitories.find((d) => d.dormitory_id === dormId)?.name;
 
   const items: { label: string; to: string; value?: string }[] = [
@@ -35,7 +39,22 @@ export default function MyPage() {
         <button className="btn btn-secondary" onClick={() => pushService.requestPermission()}>
           알림 허용하기
         </button>
+        <button className="btn btn-tertiary" onClick={() => setResetOpen(true)}>
+          데모 데이터 초기화
+        </button>
       </div>
+      <ConfirmSheet
+        open={resetOpen}
+        title="데모 데이터를 처음으로 되돌릴까요?"
+        confirmLabel="초기화"
+        onConfirm={() => {
+          resetMockData();
+          window.location.reload();
+        }}
+        onClose={() => setResetOpen(false)}
+      >
+        직접 만든 예약, 고장 신고, 수거 요청이 모두 지워지고 처음 시연 상태로 돌아가요.
+      </ConfirmSheet>
     </Page>
   );
 }

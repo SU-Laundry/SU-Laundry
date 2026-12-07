@@ -1,6 +1,6 @@
 // 내 세탁(세션)과 수거 요청
 import { POLICY } from '@/shared/config/policy';
-import { db, delay, live, myMachineIn } from '@/shared/api/mock/server';
+import { db, delay, live, myMachineIn, save } from '@/shared/api/mock/server';
 import type { PickupRequest } from '@/shared/types';
 
 export type PickupRequestError = 'NO_SESSION' | 'OWN_MACHINE' | 'IN_USE';
@@ -58,6 +58,7 @@ export const laundryApi = {
     };
     db.pickupRequests.push(req);
     m.current_status = 'WAITING_PICKUP';
+    save();
     // TODO(백엔드): 대상자에게 N03 PUSH 발송
     return delay(req, 400);
   },

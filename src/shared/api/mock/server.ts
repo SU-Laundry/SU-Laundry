@@ -2,8 +2,15 @@
 // 백엔드가 생기면 기능별 api 파일을 fetch로 바꾸고 이 폴더(mock)는 지운다.
 import type { Machine } from '@/shared/types';
 import * as db from './db';
+import { resetMockData, restoreMockData, saveMockData } from './persist';
 
-export { db };
+export { db, resetMockData };
+
+// 앱을 열 때 지난번 변경(예약·신고·수거 요청 등)을 시드 위에 다시 적용
+restoreMockData();
+
+/** 데이터를 바꾼 api는 응답 전에 호출 → localStorage에 저장 */
+export const save = saveMockData;
 
 /** 네트워크 지연 흉내 */
 export const delay = <T,>(v: T, ms = 150) => new Promise<T>((r) => setTimeout(() => r(v), ms));
