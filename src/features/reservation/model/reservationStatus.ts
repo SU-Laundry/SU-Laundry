@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { CalendarClock, CheckCircle2, Loader, MinusCircle, AlarmClockOff } from 'lucide-react';
-import type { ReservationStatus } from './types';
+import type { ReservationStatus } from '@/shared/types';
 
 /** 예약 상태 표시 (색 + 아이콘 + 텍스트) */
 export const RESERVATION_META: Record<ReservationStatus, { label: string; color: string; bg: string; icon: LucideIcon }> = {

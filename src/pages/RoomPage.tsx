@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { MachineCard } from '@/components/MachineCard';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { DISPLAY_META, TYPE_LABEL, displayOf, type DisplayStatus } from '@/domain/status';
-import type { MachineType } from '@/domain/types';
+import { Page } from '@/shared/ui/Page';
+import { useDorm, dormitoryApi } from '@/features/dormitory';
+import { MachineCard, DISPLAY_META, TYPE_LABEL, displayOf, type DisplayStatus, machineApi } from '@/features/machine';
+import { useAsync } from '@/shared/lib/useAsync';
+import type { MachineType } from '@/shared/types';
 
 const FILTERS: (DisplayStatus | 'ALL')[] = ['ALL', 'AVAILABLE', 'IN_USE', 'DONE', 'RESERVED', 'MAINTENANCE'];
 const TYPES: MachineType[] = ['WASHER', 'DRYER'];
@@ -16,8 +14,8 @@ export default function RoomPage() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('ALL');
   const { dormId = '' } = useDorm();
   const { data, loading } = useAsync(async () => {
-    const { dorm, room } = await api.getDormitoryContext(dormId);
-    return { dorm, machines: await api.getMachines(room?.laundry_room_id ?? '') };
+    const { dorm, room } = await dormitoryApi.getDormitoryContext(dormId);
+    return { dorm, machines: await machineApi.getMachines(room?.laundry_room_id ?? '') };
   }, [dormId]);
 
   const all = data?.machines ?? [];

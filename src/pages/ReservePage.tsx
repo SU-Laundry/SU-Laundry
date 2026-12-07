@@ -1,25 +1,25 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Ban, CalendarCheck, Clock, ListChecks } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { InfoBanner } from '@/components/InfoBanner';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { isPeakNow, nextSlotStart, peakSlots } from '@/domain/peak';
-import { fmtDay, fmtTime } from '@/domain/time';
-import { POLICY } from '@/config/policy';
+import { Page } from '@/shared/ui/Page';
+import { useDorm, dormitoryApi } from '@/features/dormitory';
+import { InfoBanner } from '@/shared/ui/InfoBanner';
+import { useAsync } from '@/shared/lib/useAsync';
+import { isPeakNow, nextSlotStart, peakSlots, reservationApi } from '@/features/reservation';
+import { fmtDay, fmtTime } from '@/shared/lib/time';
+import { POLICY } from '@/shared/config/policy';
+import { machineApi } from '@/features/machine';
 
 /** 피크 시간 예약 — 예약 색(보라)으로 상태와 구분, 타임테이블 내부에 캐릭터 금지 */
 export default function ReservePage() {
   const navigate = useNavigate();
   const { dormId = '' } = useDorm();
   const { data } = useAsync(async () => {
-    const { room, policy } = await api.getDormitoryContext(dormId);
+    const { room, policy } = await dormitoryApi.getDormitoryContext(dormId);
     const [all, active, noShow] = await Promise.all([
-      api.getMachines(room?.laundry_room_id ?? ''),
-      api.getMyActiveReservation(),
-      api.getNoShowStatus(),
+      machineApi.getMachines(room?.laundry_room_id ?? ''),
+      reservationApi.getMyActiveReservation(),
+      reservationApi.getNoShowStatus(),
     ]);
     // 예약은 세탁기만 (건조기는 예약 없이 자유 이용)
     return { policy, machines: all.filter((m) => m.machine_type === 'WASHER'), active, noShow };
@@ -50,7 +50,7 @@ export default function ReservePage() {
     setBusy(true);
     setError(undefined);
     try {
-      const r = await api.createReservation(machineId, nextSlotStart(slot));
+      const r = await reservationApi.createReservation(machineId, nextSlotStart(slot));
       navigate('/reserve/done', { state: { start: r.start_time, machineNumber: r.machine_number } });
     } catch (e) {
       const code = (e as Error).message;

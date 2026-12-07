@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { Character } from '@/components/Character';
-import { StatusBadge } from '@/components/StatusBadge';
-import { DEFAULT_PEAK, POLICY } from '@/config/policy';
-import type { MachineStatus } from '@/domain/types';
+import { Page } from '@/shared/ui/Page';
+import { Character } from '@/shared/ui/Character';
+import { StatusBadge } from '@/features/machine';
+import { DEFAULT_PEAK, POLICY } from '@/shared/config/policy';
+import type { MachineStatus } from '@/shared/types';
 
 /** 상태 안내 — 화면에 실제로 쓰는 배지 그대로 */
 const LEGEND: { status: MachineStatus; desc: string }[] = [

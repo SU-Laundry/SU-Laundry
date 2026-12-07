@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { prefs } from '@/services/prefs';
-import { dormitories } from '@/mocks/data';
+import { prefs } from '@/shared/lib/prefs';
+import { dormitories } from '@/shared/api/mock/db';
 
 interface DormState {
   /** 선택한 생활관 id — 아직 고르지 않았으면 undefined */

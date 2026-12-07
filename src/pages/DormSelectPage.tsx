@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { Character } from '@/components/Character';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
+import { Page } from '@/shared/ui/Page';
+import { useDorm, dormitoryApi } from '@/features/dormitory';
+import { Character } from '@/shared/ui/Character';
+import { useAsync } from '@/shared/lib/useAsync';
 
 /** 생활관 선택 (F01). 첫 실행 때는 필수, 이후엔 홈·세탁실·마이에서 바꿀 수 있다. */
 export default function DormSelectPage() {
@@ -13,7 +12,7 @@ export default function DormSelectPage() {
   const { dormId, setDormId } = useDorm();
   const [firstTime] = useState(() => !dormId);
   const [picked, setPicked] = useState(dormId);
-  const { data: dorms } = useAsync(() => api.getDormitorySummaries());
+  const { data: dorms } = useAsync(() => dormitoryApi.getDormitorySummaries());
 
   const confirm = () => {
     if (!picked) return;

@@ -1,6 +1,6 @@
 // 센서/백엔드 연동 전 사용하는 목 데이터. 필드명은 기획서 데이터 모델을 따른다.
 // 화면에 보이는 상태는 사용 가능 / 사용 중 / 사용 완료 / 예약됨만 나오도록 구성한다 (센서 오류 상태 없음).
-import { DEFAULT_PEAK } from '@/config/policy';
+import { DEFAULT_PEAK } from '@/shared/config/policy';
 import type {
   AppNotification,
   Dormitory,
@@ -12,7 +12,7 @@ import type {
   PeakPolicy,
   PickupRequest,
   Reservation,
-} from '@/domain/types';
+} from '@/shared/types';
 
 const now = Date.now();
 const minsAgo = (m: number) => new Date(now - m * 60_000).toISOString();

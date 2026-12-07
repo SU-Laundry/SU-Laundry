@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { pushService } from '@/services/notifications';
-import { dormitories } from '@/mocks/data';
+import { Page } from '@/shared/ui/Page';
+import { useDorm } from '@/features/dormitory';
+import { pushService } from '@/features/notification';
+import { dormitories } from '@/shared/api/mock/db';
 
 export default function MyPage() {
   const { dormId } = useDorm();

@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { CheckCircle2, Loader, Shirt, CalendarClock, AlertTriangle, Wrench } from 'lucide-react';
-import type { Machine, MachineStatus, MachineType } from './types';
+import type { Machine, MachineStatus, MachineType } from '@/shared/types';
 
 /**
  * 사용자 화면에 보여주는 상태는 단순하게 유지한다 (2026-11-20 결정).

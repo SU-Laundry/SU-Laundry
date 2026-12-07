@@ -1,4 +1,4 @@
-import { POLICY } from '@/config/policy';
+import { POLICY } from '@/shared/config/policy';
 
 /**
  * 첨부 사진을 긴 변 POLICY.faultReport.photoMaxEdge px 이하 JPEG(data URL)로 줄인다.

@@ -1,21 +1,20 @@
 import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BellRing, CheckCircle2, Shirt, Wrench } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { StatusBadge } from '@/components/StatusBadge';
-import { InfoBanner } from '@/components/InfoBanner';
-import { ConfirmSheet } from '@/components/ConfirmSheet';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { TYPE_LABEL, displayOf, hintOf, machineName } from '@/domain/status';
-import type { PickupRequest } from '@/domain/types';
+import { Page } from '@/shared/ui/Page';
+import { StatusBadge, TYPE_LABEL, displayOf, hintOf, machineName, machineApi } from '@/features/machine';
+import { InfoBanner } from '@/shared/ui/InfoBanner';
+import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
+import { useAsync } from '@/shared/lib/useAsync';
+import type { PickupRequest } from '@/shared/types';
+import { laundryApi } from '@/features/laundry';
 
 const fmtTime = (iso?: string) =>
   iso ? new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : '-';
 
 export default function MachineDetailPage() {
   const { machineId = '' } = useParams();
-  const { data, loading } = useAsync(() => api.getMachineContext(machineId), [machineId]);
+  const { data, loading } = useAsync(() => machineApi.getMachineContext(machineId), [machineId]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<PickupRequest>();
@@ -39,7 +38,7 @@ export default function MachineDetailPage() {
     setSending(true);
     setError(undefined);
     try {
-      setSent(await api.createPickupRequest(m.machine_id));
+      setSent(await laundryApi.createPickupRequest(m.machine_id));
       setSheetOpen(false);
     } catch {
       setError('요청을 보내지 못했어요. 잠시 후 다시 시도해주세요.');

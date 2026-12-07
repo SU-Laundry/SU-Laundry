@@ -1,4 +1,4 @@
-import type { PeakPolicy } from './types';
+import type { PeakPolicy } from '@/shared/types';
 
 const toMin = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);

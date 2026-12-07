@@ -1,24 +1,23 @@
 import { Link } from 'react-router-dom';
 import { Clock, ChevronRight, ChevronDown } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { Character } from '@/components/Character';
-import { InfoBanner } from '@/components/InfoBanner';
-import { StatusBadge } from '@/components/StatusBadge';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { isPeakNow } from '@/domain/peak';
-import { DISPLAY_META, displayOf, type DisplayStatus } from '@/domain/status';
+import { Page } from '@/shared/ui/Page';
+import { useDorm, dormitoryApi } from '@/features/dormitory';
+import { Character } from '@/shared/ui/Character';
+import { InfoBanner } from '@/shared/ui/InfoBanner';
+import { StatusBadge, DISPLAY_META, displayOf, type DisplayStatus, machineApi } from '@/features/machine';
+import { useAsync } from '@/shared/lib/useAsync';
+import { isPeakNow } from '@/features/reservation';
+import { laundryApi } from '@/features/laundry';
 
 const SUMMARY: DisplayStatus[] = ['AVAILABLE', 'IN_USE', 'DONE'];
 
 export default function HomePage() {
   const { dormId = '' } = useDorm();
   const { data } = useAsync(async () => {
-    const { dorm, room, policy } = await api.getDormitoryContext(dormId);
+    const { dorm, room, policy } = await dormitoryApi.getDormitoryContext(dormId);
     const roomId = room?.laundry_room_id ?? '';
-    const [machines, mine] = await Promise.all([api.getMachines(roomId), api.getMyMachine(roomId)]);
-    const requestsForMe = mine ? await api.getPickupRequestsForMe(mine.machine_id) : [];
+    const [machines, mine] = await Promise.all([machineApi.getMachines(roomId), laundryApi.getMyMachine(roomId)]);
+    const requestsForMe = mine ? await laundryApi.getPickupRequestsForMe(mine.machine_id) : [];
     return { dorm, machines, policy, mine, requestsForMe };
   }, [dormId]);
 

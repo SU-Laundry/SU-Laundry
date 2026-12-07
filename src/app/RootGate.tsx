@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { SplashScreen } from '@/pages/SplashScreen';
-import { prefs } from '@/services/prefs';
-import { useDorm } from './DormContext';
-import { DeviceButtons, DeviceChrome } from './DeviceChrome';
+import { SplashScreen } from './SplashScreen';
+import { prefs } from '@/shared/lib/prefs';
+import { useDorm } from '@/features/dormitory';
+import { DeviceButtons, DeviceChrome } from './layout/DeviceChrome';
 
 const SPLASH_MS = 1500;
 const FADE_MS = 300;

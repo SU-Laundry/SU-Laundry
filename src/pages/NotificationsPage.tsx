@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Bell, CalendarClock, ChevronRight, Shirt, Sparkles, XCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { Character } from '@/components/Character';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import type { NotificationType } from '@/domain/types';
+import { Page } from '@/shared/ui/Page';
+import { Character } from '@/shared/ui/Character';
+import { useAsync } from '@/shared/lib/useAsync';
+import type { NotificationType } from '@/shared/types';
+import { notificationApi } from '@/features/notification';
 
 /** 알림 종류별 아이콘·색과, 눌렀을 때 이동할 화면 (PUSH를 눌렀을 때도 같은 곳으로 보낸다) */
 const TYPE_META: Record<NotificationType, { icon: LucideIcon; color: string; bg: string; to?: string }> = {
@@ -18,7 +18,7 @@ const TYPE_META: Record<NotificationType, { icon: LucideIcon; color: string; bg:
 };
 
 export default function NotificationsPage() {
-  const { data } = useAsync(() => api.getNotifications());
+  const { data } = useAsync(() => notificationApi.getNotifications());
 
   return (
     <Page title="알림">

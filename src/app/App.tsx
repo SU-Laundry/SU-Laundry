@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
-import { StackLayout, TabLayout } from '@/app/AppShell';
+import { StackLayout, TabLayout } from './layout/AppShell';
 import HomePage from '@/pages/HomePage';
 import RoomPage from '@/pages/RoomPage';
 import ReservePage from '@/pages/ReservePage';
@@ -15,8 +15,8 @@ import LaundryDonePage from '@/pages/LaundryDonePage';
 import ReservationsPage from '@/pages/ReservationsPage';
 import HelpPage from '@/pages/HelpPage';
 import FaultReportPage from '@/pages/FaultReportPage';
-import { RootGate } from '@/app/RootGate';
-import { DormProvider } from '@/app/DormContext';
+import { RootGate } from './RootGate';
+import { DormProvider } from '@/features/dormitory';
 
 const router = createBrowserRouter([
   {

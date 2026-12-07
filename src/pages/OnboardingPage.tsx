@@ -1,12 +1,12 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
-import { Character } from '@/components/Character';
-import { StatusBadge } from '@/components/StatusBadge';
-import { prefs } from '@/services/prefs';
-import { DEFAULT_PEAK } from '@/config/policy';
-import { peakSlots } from '@/domain/peak';
-import type { MachineStatus } from '@/domain/types';
+import { Character } from '@/shared/ui/Character';
+import { StatusBadge } from '@/features/machine';
+import { prefs } from '@/shared/lib/prefs';
+import { DEFAULT_PEAK } from '@/shared/config/policy';
+import { peakSlots } from '@/features/reservation';
+import type { MachineStatus } from '@/shared/types';
 
 /* ---------- 슬라이드별 예시 화면 (실제 UI 컴포넌트를 축소해 보여준다) ---------- */
 

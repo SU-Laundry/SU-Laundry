@@ -1,5 +1,5 @@
-import { DISPLAY_META, DISPLAY_OF } from '@/domain/status';
-import type { MachineStatus } from '@/domain/types';
+import { DISPLAY_META, DISPLAY_OF } from '../model/status';
+import type { MachineStatus } from '@/shared/types';
 
 /** pill 배지 — 상태색 + 아이콘 + 텍스트를 항상 함께 표시 (내부 상태 → 화면 상태로 묶어서) */
 export function StatusBadge({ status }: { status: MachineStatus }) {

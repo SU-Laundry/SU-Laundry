@@ -1,5 +1,5 @@
 import { WashingMachine } from 'lucide-react';
-import { Character } from '@/components/Character';
+import { Character } from '@/shared/ui/Character';
 
 /**
  * 스플래시: 로고 · 캐릭터 2종 · 부드러운 블루 그라데이션 · 슬로건

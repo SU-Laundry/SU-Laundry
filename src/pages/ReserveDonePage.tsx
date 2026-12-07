@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Page } from '@/app/AppShell';
-import { Character } from '@/components/Character';
-import { fmtDay, fmtTime } from '@/domain/time';
+import { Page } from '@/shared/ui/Page';
+import { Character } from '@/shared/ui/Character';
+import { fmtDay, fmtTime } from '@/shared/lib/time';
 
 export default function ReserveDonePage() {
   const { state } = useLocation() as { state?: { start?: string; machineNumber?: number } };

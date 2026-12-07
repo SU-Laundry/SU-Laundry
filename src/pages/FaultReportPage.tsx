@@ -1,14 +1,13 @@
 import { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Camera, CheckCircle2, X } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { Character } from '@/components/Character';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { compressImage } from '@/services/image';
-import { machineName } from '@/domain/status';
-import { POLICY } from '@/config/policy';
-import type { FaultCategory, MachineType } from '@/domain/types';
+import { Page } from '@/shared/ui/Page';
+import { Character } from '@/shared/ui/Character';
+import { useAsync } from '@/shared/lib/useAsync';
+import { compressImage, faultReportApi } from '@/features/fault-report';
+import { machineName, machineApi } from '@/features/machine';
+import { POLICY } from '@/shared/config/policy';
+import type { FaultCategory, MachineType } from '@/shared/types';
 
 /** 고장 유형 — 건조기는 '탈수' 대신 '건조가 안 돼요' */
 const CATEGORIES = (type: MachineType): { id: FaultCategory; label: string }[] => [
@@ -24,7 +23,7 @@ const CATEGORIES = (type: MachineType): { id: FaultCategory; label: string }[] =
 export default function FaultReportPage() {
   const { machineId = '' } = useParams();
   const navigate = useNavigate();
-  const { data: m, loading } = useAsync(() => api.getMachine(machineId), [machineId]);
+  const { data: m, loading } = useAsync(() => machineApi.getMachine(machineId), [machineId]);
   const fileRef = useRef<HTMLInputElement>(null);
   const [category, setCategory] = useState<FaultCategory>();
   const [description, setDescription] = useState('');
@@ -65,7 +64,7 @@ export default function FaultReportPage() {
     setBusy(true);
     setError(undefined);
     try {
-      await api.createFaultReport(m.machine_id, { category, description, photos });
+      await faultReportApi.createFaultReport(m.machine_id, { category, description, photos });
       setDone(true);
     } catch {
       setError('신고를 보내지 못했어요. 잠시 후 다시 시도해주세요.');

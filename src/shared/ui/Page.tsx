@@ -1,27 +1,8 @@
 import type { ReactNode } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
-import { BottomNav } from './BottomNav';
 
-/** 탭 화면 공통 프레임: 헤더 고정 · 콘텐츠 스크롤 · 바텀 네비 고정 */
-export function TabLayout() {
-  return (
-    <div className="app-frame">
-      <Outlet />
-      <BottomNav />
-    </div>
-  );
-}
-
-/** 상세/플로우 화면용 프레임 (바텀 네비 없음) */
-export function StackLayout() {
-  return (
-    <div className="app-frame">
-      <Outlet />
-    </div>
-  );
-}
-
+/** 화면 공통 골격: 고정 헤더 · 스크롤 콘텐츠 · 하단 고정 영역 */
 export function Page({
   title,
   back,

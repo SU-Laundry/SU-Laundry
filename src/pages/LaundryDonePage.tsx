@@ -1,15 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import { BellRing, Clock, DoorClosed } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { Character } from '@/components/Character';
-import { InfoBanner } from '@/components/InfoBanner';
-import { StatusBadge } from '@/components/StatusBadge';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { useNow } from '@/services/useNow';
-import { displayOf } from '@/domain/status';
-import { POLICY } from '@/config/policy';
+import { Page } from '@/shared/ui/Page';
+import { useDorm, dormitoryApi } from '@/features/dormitory';
+import { Character } from '@/shared/ui/Character';
+import { InfoBanner } from '@/shared/ui/InfoBanner';
+import { StatusBadge, displayOf } from '@/features/machine';
+import { useAsync } from '@/shared/lib/useAsync';
+import { useNow } from '@/shared/lib/useNow';
+import { POLICY } from '@/shared/config/policy';
+import { laundryApi } from '@/features/laundry';
 
 const fmtTime = (iso?: string) =>
   iso ? new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : '-';
@@ -27,8 +26,8 @@ export default function LaundryDonePage() {
   const now = useNow();
   const { dormId = '' } = useDorm();
   const { data, loading } = useAsync(async () => {
-    const { dorm, room } = await api.getDormitoryContext(dormId);
-    return { dorm, ...(await api.getMyLaundry(room?.laundry_room_id ?? '')) };
+    const { dorm, room } = await dormitoryApi.getDormitoryContext(dormId);
+    return { dorm, ...(await laundryApi.getMyLaundry(room?.laundry_room_id ?? '')) };
   }, [dormId]);
 
   const footer = (

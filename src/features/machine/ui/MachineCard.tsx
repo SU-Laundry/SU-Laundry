@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { hintOf } from '@/domain/status';
-import type { Machine } from '@/domain/types';
+import { hintOf } from '../model/status';
+import type { Machine } from '@/shared/types';
 import { StatusBadge } from './StatusBadge';
 
 /** 세탁기·건조기 상태 카드: 번호 · 상태 배지 · 부가 정보 한 줄 (캐릭터 넣지 않음) */

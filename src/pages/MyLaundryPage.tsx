@@ -1,12 +1,11 @@
 import { BellRing } from 'lucide-react';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { StatusBadge } from '@/components/StatusBadge';
-import { Character } from '@/components/Character';
-import { InfoBanner } from '@/components/InfoBanner';
-import { api } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { HINT } from '@/domain/status';
+import { Page } from '@/shared/ui/Page';
+import { useDorm, dormitoryApi } from '@/features/dormitory';
+import { StatusBadge, HINT } from '@/features/machine';
+import { Character } from '@/shared/ui/Character';
+import { InfoBanner } from '@/shared/ui/InfoBanner';
+import { useAsync } from '@/shared/lib/useAsync';
+import { laundryApi } from '@/features/laundry';
 
 const fmtTime = (iso?: string) =>
   iso ? new Date(iso).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : '-';
@@ -14,9 +13,9 @@ const fmtTime = (iso?: string) =>
 export default function MyLaundryPage() {
   const { dormId = '' } = useDorm();
   const { data, loading } = useAsync(async () => {
-    const { room } = await api.getDormitoryContext(dormId);
-    const machine = await api.getMyMachine(room?.laundry_room_id ?? '');
-    const requests = machine ? await api.getPickupRequestsForMe(machine.machine_id) : [];
+    const { room } = await dormitoryApi.getDormitoryContext(dormId);
+    const machine = await laundryApi.getMyMachine(room?.laundry_room_id ?? '');
+    const requests = machine ? await laundryApi.getPickupRequestsForMe(machine.machine_id) : [];
     return { machine, requests };
   }, [dormId]);
   const m = data?.machine;

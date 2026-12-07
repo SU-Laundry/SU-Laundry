@@ -1,16 +1,15 @@
 import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Page } from '@/app/AppShell';
-import { useDorm } from '@/app/DormContext';
-import { ConfirmSheet } from '@/components/ConfirmSheet';
-import { Pill } from '@/components/Pill';
-import { api, type ReservationView } from '@/services/api';
-import { useAsync } from '@/services/useAsync';
-import { useNow } from '@/services/useNow';
-import { RESERVATION_META, isActiveReservation } from '@/domain/reservation';
-import { fmtDay, fmtDuration, fmtTime } from '@/domain/time';
-import { POLICY } from '@/config/policy';
-import { dormitories } from '@/mocks/data';
+import { Page } from '@/shared/ui/Page';
+import { useDorm } from '@/features/dormitory';
+import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
+import { Pill } from '@/shared/ui/Pill';
+import { useAsync } from '@/shared/lib/useAsync';
+import { useNow } from '@/shared/lib/useNow';
+import { RESERVATION_META, isActiveReservation, reservationApi, type ReservationView } from '@/features/reservation';
+import { fmtDay, fmtDuration, fmtTime } from '@/shared/lib/time';
+import { POLICY } from '@/shared/config/policy';
+import { dormitories } from '@/shared/api/mock/db';
 
 function ReservationPill({ r }: { r: ReservationView }) {
   return <Pill {...RESERVATION_META[r.reservation_status]} />;
@@ -21,8 +20,8 @@ export default function ReservationsPage() {
   const now = useNow();
   const { dormId = '' } = useDorm();
   const dormName = dormitories.find((d) => d.dormitory_id === dormId)?.name ?? '';
-  const { data, reload } = useAsync(() => api.getMyReservations(dormId), [dormId]);
-  const { data: noShow, reload: reloadNoShow } = useAsync(() => api.getNoShowStatus());
+  const { data, reload } = useAsync(() => reservationApi.getMyReservations(dormId), [dormId]);
+  const { data: noShow, reload: reloadNoShow } = useAsync(() => reservationApi.getNoShowStatus());
   const [cancelTarget, setCancelTarget] = useState<ReservationView>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -36,7 +35,7 @@ export default function ReservationsPage() {
     setBusy(true);
     setError(undefined);
     try {
-      await api.cancelReservation(cancelTarget.reservation_id);
+      await reservationApi.cancelReservation(cancelTarget.reservation_id);
       setCancelTarget(undefined);
       reload();
       reloadNoShow();

@@ -8,7 +8,7 @@
 
 삼육대학교 생활교육원(기숙사) 공용 세탁실을 위한 센서 기반 스마트 세탁 관리 서비스
 
-[🔗 미리보기 (모바일 웹)](https://su-laundry.vercel.app/) · [서비스 기획서](SU_Laundry_서비스_기획서_v1.0.md) · [UI 디자인 기획서](SU_Laundry_UI_디자인_기획서_v1.0.md)
+[🔗 미리보기 (모바일 웹)](https://su-laundry.vercel.app/) · [서비스 기획서](docs/SU_Laundry_서비스_기획서_v1.0.md) · [UI 디자인 기획서](docs/SU_Laundry_UI_디자인_기획서_v1.0.md)
 
 </div>
 
@@ -58,7 +58,7 @@ SU Laundry는 "세탁기가 돌아가고 있나"만 알려주는 게 아니라
 
 그 밖에 스플래시, 온보딩(3장), 생활관 선택, 세탁기 상세, 고장 신고, 예약 완료, 세탁 완료 안내, 내 세탁, 예약 내역, 도움말 화면이 있어요.
 
-> 현재는 **프론트엔드 + 목(mock) 데이터** 단계예요. 센서·백엔드가 준비되면 `src/services/api.ts`만 교체하면 됩니다.
+> 현재는 **프론트엔드 + 목(mock) 데이터** 단계예요. 센서·백엔드가 준비되면 각 기능의 `features/*/api/` 파일을 fetch로 바꾸고 `shared/api/mock/`을 지우면 됩니다.
 > 목 데이터는 메모리에만 있어서 새로고침하면 새로 만든 예약·신고가 초기화돼요.
 
 ## 기술 스택
@@ -100,20 +100,34 @@ npx cap open android   # Android Studio에서 열기
 
 ## 폴더 구조
 
+기능(feature) 단위로 나눴어요. 기능 폴더는 `index.ts`로 공개할 것만 내보내고, 바깥에서는 `@/features/<기능>`으로만 가져옵니다.
+
 ```
 src/
-  app/         앱 진입(스플래시·온보딩 분기), 생활관 상태 공유, 레이아웃, 하단 탭
-  pages/       화면 단위 컴포넌트
-  components/  상태 배지, 세탁기 카드, 안내 배너, 캐릭터 등 공통 UI
-  domain/      상태 모델, 상태별 표시 규칙, 피크 시간·예약 계산
-  config/      정책 값 (피크 시간, Grace Time, 노쇼 기준 등) — 여기서만 수정
-  services/    API(현재 mock), 알림 추상화, 기기 설정 저장
-  mocks/       5개 생활관 목 데이터
-  styles/      디자인 토큰, 전역 스타일
+  main.tsx
+  app/                 앱 조립: 라우터(App), 스플래시·온보딩 분기(RootGate), 레이아웃·하단 탭·PC 폰 프레임(layout/)
+  pages/               라우트별 화면 — 기능을 조합만 하고 로직은 features에 둠
+  features/
+    machine/           세탁기·건조기 조회, 상태 표시 규칙, 상태 배지·기기 카드
+    laundry/           내 세탁(세션), 수거 요청
+    reservation/       예약·취소·노쇼, 피크 시간 계산, 예약 상태 표시
+    dormitory/         생활관 목록·요약, 선택한 생활관 공유(useDorm)
+    notification/      알림 목록, PUSH 추상화
+    fault-report/      고장 신고, 사진 압축
+      (각 기능: api/ 데이터 접근 · model/ 상태·규칙 · ui/ 컴포넌트 · lib/ 유틸 · index.ts 공개 API)
+  shared/
+    ui/                Page·캐릭터·확인 시트·안내 배너·Pill 등 공통 UI
+    lib/               시간 포맷, useAsync, useNow, 기기 설정 저장(prefs)
+    config/            정책 값 (피크 시간, Grace Time, 노쇼 기준 등) — 여기서만 수정
+    types/             데이터 모델 타입 (기획서 데이터 모델 기준)
+    api/mock/          목 DB와 목 서버 헬퍼 — 백엔드 연동 시 기능별 api를 fetch로 바꾸고 삭제
+    styles/            디자인 토큰, 전역 스타일
+    assets/            캐릭터 이미지
+docs/                  서비스·UI 기획서, 캐릭터 원본
 ```
 
 ## 프로젝트 정보
 
 - 삼육대학교 정보기술과혁신 **캡스톤 디자인** 프로젝트
 - 일정: 2026년 11월 ~ 12월 3주 발표
-- 캐릭터: 삼육대학교 캐릭터 (`SUCharactor.png`)
+- 캐릭터: 삼육대학교 캐릭터 (`docs/assets/SUCharactor.png`)
