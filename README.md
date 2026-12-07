@@ -58,7 +58,7 @@ SU Laundry는 "세탁기가 돌아가고 있나"만 알려주는 게 아니라
 
 그 밖에 스플래시, 온보딩(3장), 생활관 선택, 세탁기 상세, 고장 신고, 예약 완료, 세탁 완료 안내, 내 세탁, 예약 내역, 도움말 화면이 있어요.
 
-> 현재는 **프론트엔드 + 목(mock) 데이터** 단계예요. 센서·백엔드가 준비되면 각 기능의 `features/*/api/` 파일을 fetch로 바꾸고 `shared/api/mock/`을 지우면 됩니다.
+> 이 저장소는 **프론트엔드 + 목(mock) 데이터**로 동작하는 시연용 앱이고, [Vercel](https://su-laundry.vercel.app/)로 배포해요. 별도 백엔드 없이 센서 상태·예약·알림을 목 데이터로 시뮬레이션합니다. 목 데이터는 브라우저 메모리에만 있어서 새로고침하면 처음 상태로 돌아가요.
 > 목 데이터는 메모리에만 있어서 새로고침하면 새로 만든 예약·신고가 초기화돼요.
 
 ## 기술 스택
@@ -66,12 +66,12 @@ SU Laundry는 "세탁기가 돌아가고 있나"만 알려주는 게 아니라
 - **React 18 + TypeScript + Vite 5**, react-router-dom 6
 - **PWA**: vite-plugin-pwa (설치형 모바일 웹)
 - **앱 패키징**: Capacitor 6 (Android)
-- **배포**: Docker(nginx) 로컬 실행, Vercel 미리보기 자동 배포
+- **배포**: Vercel (`main`에 푸시하면 자동 배포) · Docker(nginx)는 로컬 확인용
 - 아이콘 lucide-react, 폰트 Pretendard
 
 ## 실행 방법
 
-### Docker로 실행 (권장)
+### Docker로 실행
 
 ```bash
 docker compose up --build -d
@@ -120,7 +120,7 @@ src/
     lib/               시간 포맷, useAsync, useNow, 기기 설정 저장(prefs)
     config/            정책 값 (피크 시간, Grace Time, 노쇼 기준 등) — 여기서만 수정
     types/             데이터 모델 타입 (기획서 데이터 모델 기준)
-    api/mock/          목 DB와 목 서버 헬퍼 — 백엔드 연동 시 기능별 api를 fetch로 바꾸고 삭제
+    api/mock/          목 DB와 목 서버 헬퍼 — 앱의 모든 데이터가 여기서 나옴
     styles/            디자인 토큰, 전역 스타일
     assets/            캐릭터 이미지
 docs/                  서비스·UI 기획서, 캐릭터 원본
