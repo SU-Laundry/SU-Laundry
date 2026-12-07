@@ -94,7 +94,10 @@ npm run build          # 타입체크 + 빌드
 npm run cap:sync       # 빌드 후 Capacitor 동기화
 npx cap add android    # 최초 1회
 npx cap open android   # Android Studio에서 열기
+npm run cap:icons      # resources/ 아이콘으로 Android·iOS 아이콘 생성 (cap add 후)
 ```
+
+**앱 아이콘** — 원본은 `resources/icon-source.png`. `resources/icon-only.png`(1024, 모서리 채운 정사각형)·`icon-foreground.png`/`icon-background.png`(Android 적응형)는 `@capacitor/assets`가 읽는 패키징용 원본이고, 웹·PWA용은 `public/`(favicon, apple-touch-icon, icon-192/512, maskable)에 있어요.
 
 > 모바일 화면 기준이에요. PC에서는 브라우저 개발자 도구의 기기 모드(390px)로 보거나, 넓은 화면에서 자동으로 표시되는 폰 프레임으로 확인하세요.
 
